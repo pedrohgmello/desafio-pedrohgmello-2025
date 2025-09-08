@@ -1,118 +1,83 @@
-# ABRIGO DE ANIMAIS
+# Desafio Técnico - Abrigo de Animais (DB START)
 
-## COMO BAIXAR O CÓDIGO E SUBMETER MINHA SOLUÇÃO?
-Para completar a etapa do desafio você terá que baixar a estrutura do código aqui na Azure, resolver o desafio usando Javascript e entregá-lo no repositório no seu github.
+Este projeto foi desenvolvido como parte do processo seletivo para o programa de estágio **DB START**. O objetivo é simular a lógica de adoção de animais de um abrigo, aplicando um conjunto específico de regras de negócio para determinar qual pessoa candidata está apta a adotar cada animal.
 
-### BAIXANDO A ESTRUTURA
-Para baixar a estrutura no formato zip, basta clicar neste [link](https://dev.azure.com/db-tecnologia/99dbf7ce-dadd-40d3-b827-e1648cb6a262/_apis/git/repositories/77bd95bc-00f0-4e15-9ea0-ae3d7f84428a/items?path=/&versionDescriptor%5BversionOptions%5D=0&versionDescriptor%5BversionType%5D=0&versionDescriptor%5Bversion%5D=main&resolveLfs=true&%24format=zip&api-version=5.0&download=true).
+## 📖 Sobre o Desafio
 
-### ENTREGANDO O DESAFIO
-Após resolver o desafio e validá-lo com os testes (mais detalhes nos tópicos abaixo), você terá que criar um repositório **público** no [Github](https://github.com/) com o **nome** de `desafio-seuUsername-2025` (substitua "seuUsername" pelo seu usuário do GitHub) e colocar o código na **branch** `main`.
+A aplicação consiste em uma classe `AbrigoAnimais` que recebe como entrada os brinquedos oferecidos por duas pessoas e uma lista ordenada de animais para adoção. O sistema processa cada animal sequencialmente e, com base nas regras, determina o destino de cada um: `pessoa 1`, `pessoa 2` ou de volta para o `abrigo`.
 
-Se você ainda não teve contato com essa ferramenta, não tem problema. Separamos um material para lhe ajudar nessa etapa: [Como usar Git e Github na prática](https://www.youtube.com/watch?v=UBAX-13g8OM).
+## 📜 Regras de Negócio
 
-## O DESAFIO
-Olá! Você foi contratado para ajudar na organização de um abrigo de animais.
-Sua missão será encontrar pessoas aptas a levar os animais para casa.
+A lógica de adoção foi implementada seguindo estritamente as seguintes regras:
 
-### REGRAS PARA REUNIR PESSOA COM ANIMAIS
+1.  **Adoção por Brinquedos:** O animal vai para a pessoa que mostrar **todos** os seus brinquedos favoritos na **ordem correta**.
+2.  **Brinquedos Intercalados:** A pessoa pode mostrar outros brinquedos que não são os favoritos do animal, desde que os favoritos apareçam na sequência esperada.
+3.  **Exclusividade dos Gatos:** Gatos não dividem seus brinquedos. Uma vez que um gato é adotado, seus brinquedos favoritos são "consumidos" e não podem ser usados para atrair outros animais.
+4.  **Empate:** Se ambas as pessoas atenderem às condições de adoção para o mesmo animal, nenhuma delas fica com ele (o animal volta para o abrigo).
+5.  **Limite de Adoção:** Uma pessoa não pode adotar mais de três animais.
+6.  **Regra Especial do "Loco":** O jabuti Loco não se importa com a ordem dos seus brinquedos, mas só aceita ser adotado por alguém que **já tenha adotado outro animal** como companhia.
 
-1) O animal vai para a pessoa que mostrar todos seus brinquedos favoritos na ordem desejada
-2) Uma pessoa pode intercalar brinquedos que o animal queira ou não, desde que estejam na ordem desejada
-3) Gatos não dividem seus brinquedos
-4) Se ambas as pessoas tiverem condições de adoção, ninguém fica com o animal (tadinho)
-5) Uma pessoa não pode levar mais de três animais para casa
-6) Loco não se importa com a ordem dos seus brinquedos desde que tenha outro animal como companhia
+## ⚙️ Solução Proposta
 
-### ANIMAIS
+A solução foi estruturada utilizando conceitos de Programação Orientada a Objetos em JavaScript para garantir um código modular, organizado e de fácil manutenção.
 
-  |           |           |                    |
-  |-----------|-----------|--------------------|
-  | Rex       | cão       | RATO, BOLA         |
-  | Mimi      | gato      | BOLA, LASER        |
-  | Fofo      | gato      | BOLA, RATO, LASER  |
-  | Zero      | gato      | RATO, BOLA         |
-  | Bola      | cão       | CAIXA, NOVELO      |
-  | Bebe      | cão       | LASER, RATO, BOLA  |
-  | Loco      | jabuti    | SKATE, RATO        |
+-   **Classe `AbrigoAnimais`**: Centraliza toda a lógica do negócio.
+    -   O método principal `encontraPessoas(brinquedosPessoa1, brinquedosPessoa2, ordemAnimais)` serve como a interface pública da classe. Ele recebe os dados de entrada e retorna um objeto com o resultado.
+    -   **Entrada**: Três strings separadas por vírgula.
+    -   **Saída**: Um objeto no formato `{ lista: string[], erro: string | null }`. A `lista` contém o destino de cada animal e é retornada em **ordem alfabética**. O campo `erro` é preenchido caso uma entrada inválida (ex: nome de animal inexistente) seja fornecida.
+-   **Métodos Auxiliares**: A classe possui métodos que separam as responsabilidades, como `validaAnimalParaPessoa`, `verificaBrinquedosNaOrdem`, `retirarBrinquedosDoGato`, entre outros, tornando o código mais limpo e testável.
 
-### ENTRADAS E SAÍDAS
+## 🛠️ Tecnologias Utilizadas
 
-1) O programa deve receber três parâmetros de texto: os brinquedos da primeira pessoa, os da segunda pessoa e a ordem em que os animais deve ser considerados
-2) Cada um desses parâmetros deve conter os itens separados por vírgula
-3) O programa deve retornar uma estrutura contendo a lista em ordem alfabética dos animais e com quem ficaram ou a mensagem de erro, se houver
-4) O formato de saída deve ser "nome animal - pessoa número" ou "nome animal - abrigo"
-5) Caso animal seja inválido ou duplicado, apresentar erro "Animal inválido"
-6) Caso brinquedo seja inválido ou duplicado, apresentar erro "Brinquedo inválido"
+-   **Node.js:** Ambiente de execução para o JavaScript.
+-   **JavaScript (ES6+):** Linguagem principal do desafio, utilizando recursos modernos da linguagem.
+-   **Jest:** Framework de testes para garantir a corretude e a robustez da implementação das regras de negócio.
 
-### EXEMPLOS
+## 🚀 Como Executar o Projeto
 
-Entrada para um caso válido
-```js
-'RATO,BOLA','RATO,NOVELO', 'Rex,Fofo'
-```
-Saída
-```js
-{
-  lista: ['Fofo - abrigo', 'Rex - pessoa 1']
-}
-```
+Siga os passos abaixo para instalar as dependências e rodar a suíte de testes.
 
-Entrada para um caso inválido
-```js
-'CAIXA,RATO','RATO,BOLA', 'Lulu'
-```
-Saída
-```js
-{
-  erro: 'Animal inválido'
-}
-```
+### Pré-requisitos
 
-### O CÓDIGO
-Você está recebendo uma estrutura básica para desenvolver a lógica do desafio. O arquivo principal está localizado dentro da pasta `src` e se chama `abrigo-animais.js`. Você pode desenvolver a sua lógica criando outros arquivos, métodos e até mesmo outras classes, porém o resultado deve poder ser obtido através do método `encontraPessoas`.
+-   [Node.js](https://nodejs.org/) (versão 16 ou superior)
+-   [npm](https://www.npmjs.com/) (geralmente instalado junto com o Node.js)
 
-> **ALERTA**:
-> É importante que essa estrutura básica não seja alterada, pois as etapas automáticas da nossa validação dependem disso. Conseguir executar os passos descritos mais adiante na seção `VALIDANDO A SOLUÇÃO` também ajudará você a verificar que seu código segue a estrutura definida.
+### Instalação
 
-Exemplo de chamada
-```js
-  new AbrigoAnimais().encontraPessoas(
-      'RATO,BOLA', 'RATO,NOVELO', 'Rex,Fofo');
-```
+1.  Clone o repositório para a sua máquina local:
+    ```sh
+    git clone [https://github.com/seu-usuario/seu-repositorio.git](https://github.com/seu-usuario/seu-repositorio.git)
+    ```
+2.  Navegue até o diretório do projeto:
+    ```sh
+    cd seu-repositorio
+    ```
+3.  Instale as dependências do projeto (incluindo o Jest):
+    ```sh
+    npm install
+    ```
 
-### INSTALANDO E RODANDO NA SUA MÁQUINA
-1. Instalar o [Node](https://nodejs.org/en/)
-2. Instalar dependencias do projeto com o seguinte comando:
-```bash
-npm install
-```
+### Executando os Testes
 
-### VALIDANDO A SOLUÇÃO
-Junto com a estrutura básica você está recebendo alguns cenários de testes no arquivo `abrigo-animais.test.js` para auxiliar na validação da sua solução. Recomendamos que você crie mais casos de teste para aumentar a confiabilidade da sua solução.
-Para testar sua solução com os cenários existentes ou novos, rode o seguinte comando:
-```bash
+Para verificar se todas as regras de negócio foram implementadas corretamente, execute o seguinte comando no seu terminal:
+
+```sh
 npm test
 ```
+A execução dos testes validará todos os cenários propostos no desafio. O resultado esperado é a aprovação de toda a suíte de testes, como no exemplo abaixo:
+```sh
+PASS  ./abrigo-animais.test.js
+  Abrigo de Animais
+    ✓ Deve rejeitar animal inválido (2ms)
+    ✓ Deve encontrar pessoa para um animal (1ms)
+    ✓ Deve encontrar pessoa para um animal intercalando brinquedos
 
-Para saber mais consulte a [Documentação do Jest](https://jest-archive-august-2023.netlify.app/pt-BR/docs/getting-started).
-
-### VALIDANDO A ENTREGA
-Para garantir que seu desafio vai ser considerado entregue, revise os seguintes pontos:
-
-#### GIT
-O repositório deve ser **público** e ter o **nome** e **branch** indicados na seção `ENTREGANDO O DESAFIO`.
-
-Para verificar que o repositório é público, deslogue-se do github e tente ver o código. Se conseguir, nós também conseguimos! Lembrando que vamos usar o link para o usuário informado durante o cadastro na Gupy. Veja [como alterar a visibilidade](https://docs.github.com/pt/repositories/managing-your-repositorys-settings-and-features/managing-repository-settings/setting-repository-visibility#changing-a-repositorys-visibility).
-
-#### CÓDIGO
-A solução deve ser entregue em **javascript** e a **estrutura de pastas e arquivos** deve seguir o indicado na seção `O CÓDIGO`.
-
-O **export** da classe deve ser mantido da seguinte maneira para compatibilidade com o arquivo de testes:
-```js
-export { AbrigoAnimais as AbrigoAnimais };
+Test Suites: 1 passed, 1 total
+Tests:       3 passed, 3 total
+Snapshots:   0 total
+Time:        0.186 s
+Ran all test suites.
 ```
-
-Se todos os passos forem seguidos corretamente, você terá um repositório como o da figura abaixo (lembrando que é permitido criar mais arquivos), onde `seuUsername` é o seu usuário do GitHub, que você informou no questionário da Gupy.
-
-![Exemplo de repositório](estrutura-repositorio.png)
+### 👨‍💻 Autor
+**Pedro Henrique Gomes Mello**
+* [Linkedin](https://linkedin.com/in/pedrohgmello)
