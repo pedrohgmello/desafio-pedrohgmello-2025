@@ -29,8 +29,6 @@ class AbrigoAnimais {
 
     for (const animalNome of ordemAnimaisList) {
       if (!(animalNome in this.animaisEPreferencias)) {
-        // Agora, este 'return' vai parar a função encontraPessoas inteira
-        // e retornar o objeto de erro imediatamente.
         return { erro: "Animal inválido", lista: null };
       }
       
